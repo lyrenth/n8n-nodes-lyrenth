@@ -36,10 +36,13 @@ page, so checking a key costs your account nothing.
 
 ### Page: Read
 
-One URL in, one AIDocument out. Options:
+One URL in, one AIDocument out. Under **Options**, select **Add option** for
+any of these:
 
 - **Markdown Only**: return just the URL, the title and the Markdown body,
-  which is the shape most AI and text steps want.
+  which is the shape most AI and text steps want. In 0.1.1 and earlier this
+  was a field of its own above **Options**: after updating, turn it on again
+  under **Options** in any workflow that used it.
 - **Freshness**: *Cache First* serves the stored copy while it is inside the
   freshness window. *Force Refresh* skips it and crawls the page now.
 - **Max Tokens**: cap the Markdown at roughly this many tokens, trimmed at a
@@ -72,8 +75,8 @@ A daily reading digest, five nodes:
 5. **Filter** keeps the items where `ok` is true, and everything downstream,
    a summarizer, a database, an email, works on clean text instead of HTML.
 
-Swap step 4 for *Page > Read* with **Markdown Only** turned on when a webhook
-hands you a single link and you want the article text and nothing else.
+Swap step 4 for *Page > Read* with **Options > Markdown Only** turned on when a
+webhook hands you a single link and you want the article text and nothing else.
 
 ## Documentation
 

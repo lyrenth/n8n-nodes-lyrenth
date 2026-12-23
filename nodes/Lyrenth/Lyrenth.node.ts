@@ -168,37 +168,6 @@ export class Lyrenth implements INodeType {
 					},
 				},
 			},
-			{
-				displayName: 'Markdown Only',
-				name: 'markdownOnly',
-				type: 'boolean',
-				default: false,
-				displayOptions: {
-					show: {
-						resource: ['page'],
-						operation: ['read'],
-					},
-				},
-				description:
-					'Whether to return only the title and the Markdown body instead of the whole AIDocument',
-				routing: {
-					output: {
-						// Reduces the envelope to the three fields a text step needs. The
-						// call is the same one either way, so turning this on changes what
-						// the node hands to the next step, nothing else.
-						postReceive: [
-							{
-								type: 'set',
-								enabled: '={{ $value }}',
-								properties: {
-									value:
-										'={{ { "url": $response.body.source.url, "title": $response.body.identity.title, "markdown": $response.body.content.markdown } }}',
-								},
-							},
-						],
-					},
-				},
-			},
 
 			// Page: Read Many.
 			{
@@ -265,6 +234,31 @@ export class Lyrenth implements INodeType {
 								body: {
 									freshness_policy: '={{ $value }}',
 								},
+							},
+						},
+					},
+					{
+						displayName: 'Markdown Only',
+						name: 'markdownOnly',
+						type: 'boolean',
+						default: false,
+						description:
+							'Whether to return only the title and the Markdown body instead of the whole AIDocument',
+						routing: {
+							output: {
+								// Reduces the envelope to the three fields a text step needs. The
+								// call is the same one either way, so turning this on changes what
+								// the node hands to the next step, nothing else.
+								postReceive: [
+									{
+										type: 'set',
+										enabled: '={{ $value }}',
+										properties: {
+											value:
+												'={{ { "url": $response.body.source.url, "title": $response.body.identity.title, "markdown": $response.body.content.markdown } }}',
+										},
+									},
+								],
 							},
 						},
 					},
